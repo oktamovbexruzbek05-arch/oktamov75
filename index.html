@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="META IT SCHOOL — Andijonda zamonaviy IT ta'lim, dasturlash va robototexnika. Kelajakni bugun yarat!">
+<title>META IT SCHOOL | Kelajakni bugun yarat!</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#080b18;
+  --bg2:#0d1225;
+  --card:#11182d;
+  --text:#f5f7ff;
+  --muted:#a1aac3;
+  --blue:#547bff;
+  --purple:#9865ff;
+  --cyan:#43d9ff;
+  --border:rgba(255,255,255,.09);
+  --gradient:linear-gradient(120deg,#4d7cff,#a35cff 55%,#43d9ff);
+  --radius:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(65,100,255,.13),transparent 35%),
+    radial-gradient(ellipse at 90% 35%,rgba(143,70,255,.11),transparent 34%),
+    radial-gradient(ellipse at 50% 95%,rgba(34,194,255,.07),transparent 35%);
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.section{padding:110px 0}
+.section-head{max-width:680px;margin-bottom:48px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#91aaff;font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:18px
+}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--gradient);border-radius:9px}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(34px,5vw,54px);line-height:1.08;
+  letter-spacing:-2px;font-weight:700
+}
+.gradient-text{
+  background:var(--gradient);-webkit-background-clip:text;
+  background-clip:text;color:transparent
+}
+.section-desc{color:var(--muted);line-height:1.8;margin-top:18px;font-size:16px}
+.btn{
+  border:0;display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;padding:15px 22px;border-radius:13px;font-weight:800;
+  transition:.3s;white-space:nowrap
+}
+.btn-primary{background:var(--gradient);color:white;box-shadow:0 10px 35px rgba(91,105,255,.24)}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(91,105,255,.4)}
+.btn-outline{border:1px solid var(--border);color:white;background:rgba(255,255,255,.035)}
+.btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+/* HEADER */
+header{
+  position:fixed;z-index:1000;top:0;left:0;width:100%;
+  transition:.3s;border-bottom:1px solid transparent
+}
+header.scrolled{
+  background:rgba(8,11,24,.88);backdrop-filter:blur(20px);
+  border-color:var(--border)
+}
+.nav{
+  height:82px;display:flex;align-items:center;justify-content:space-between;
+  gap:25px
+}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-symbol{
+  width:42px;height:42px;border-radius:13px;background:var(--gradient);
+  display:grid;place-items:center;font-family:'Space Grotesk';font-weight:800;
+  font-size:22px;box-shadow:0 5px 25px rgba(91,105,255,.3)
+}
+.logo-name{font-family:'Space Grotesk';font-size:17px;font-weight:800;line-height:1.1}
+.logo-name small{display:block;color:#8c9abc;font-size:9px;letter-spacing:3px;margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font-size:13px;color:#c1c8db;font-weight:600;transition:.25s}
+.nav-links a:hover{color:white}
+.nav-cta{padding:12px 17px;font-size:13px}
+.menu-btn{
+  display:none;background:transparent;border:1px solid var(--border);
+  color:white;width:43px;height:43px;border-radius:12px;font-size:22px
+}
+/* HERO */
+.hero{min-height:790px;padding:155px 0 65px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px}
+.hero-copy{position:relative;z-index:2}
+.hero-label{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 14px;
+  border:1px solid rgba(112,143,255,.24);background:rgba(87,111,255,.08);
+  border-radius:30px;color:#b4c4ff;font-size:12px;font-weight:700;margin-bottom:27px
+}
+.live-dot{width:7px;height:7px;background:#55e7b0;border-radius:50%;box-shadow:0 0 12px #55e7b0}
+.hero h1{
+  font-family:'Space Grotesk';font-size:clamp(48px,6.3vw,82px);
+  line-height:.99;letter-spacing:-4px;font-weight:700;max-width:700px
+}
+.hero h1 span{display:block}
+.hero-copy>p{color:#aeb8d0;line-height:1.85;font-size:16px;max-width:540px;margin:25px 0 30px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero-note{display:flex;align-items:center;gap:12px;margin-top:28px;color:#8d9ab8;font-size:12px}
+.avatar-stack{display:flex;padding-left:8px}
+.avatar-stack span{
+  width:29px;height:29px;border-radius:50%;border:2px solid var(--bg);
+  background:linear-gradient(135deg,#6d85ff,#b16bff);margin-left:-8px;
+  display:grid;place-items:center;font-size:10px
+}
+.hero-art{height:510px;position:relative;display:grid;place-items:center}
+.orbit{
+  position:absolute;width:420px;height:420px;border:1px solid rgba(120,139,255,.18);
+  border-radius:50%;animation:spin 35s linear infinite
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border:1px solid rgba(120,139,255,.12);
+  border-radius:50%;inset:35px
+}
+.orbit:after{inset:80px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-image{
+  position:relative;width:86%;height:390px;border-radius:35px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 35px 100px rgba(40,67,180,.3);
+  transform:rotate(-3deg)
+}
+.hero-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.hero-image:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(7,10,24,.7),transparent 65%)
+}
+.float-card{
+  position:absolute;z-index:3;background:rgba(17,25,49,.88);
+  border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px);
+  border-radius:17px;padding:15px 18px;box-shadow:0 15px 40px rgba(0,0,0,.25);
+  animation:float 5s ease-in-out infinite
+}
+.float-card.one{top:60px;right:-3px}
+.float-card.two{bottom:55px;left:-8px;animation-delay:-2s}
+.float-icon{font-size:24px;margin-bottom:7px}
+.float-card strong{font-size:13px;display:block}
+.float-card small{color:#a5b1cf;font-size:10px}
+@keyframes float{50%{transform:translateY(-13px)}}
+.hero-stats{
+  margin-top:65px;display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);border-radius:20px;
+  background:rgba(255,255,255,.025);overflow:hidden
+}
+.stat{padding:23px 25px;border-right:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat strong{font-family:'Space Grotesk';font-size:26px;display:block}
+.stat span{color:#929db8;font-size:12px;margin-top:5px;display:block}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-visual{height:480px;position:relative}
+.about-main{
+  position:absolute;left:0;top:0;width:76%;height:390px;overflow:hidden;
+  border-radius:25px;border:1px solid var(--border)
+}
+.about-main img{width:100%;height:100%;object-fit:cover}
+.about-small{
+  position:absolute;right:0;bottom:0;width:48%;height:210px;
+  border:7px solid var(--bg);border-radius:23px;overflow:hidden
+}
+.about-small img{width:100%;height:100%;object-fit:cover}
+.about-badge{
+  position:absolute;left:15px;bottom:20px;padding:18px 20px;
+  background:var(--gradient);border-radius:16px;font-weight:800;
+  box-shadow:0 15px 40px rgba(81,106,255,.25)
+}
+.about-badge small{display:block;font-size:10px;font-weight:500;margin-top:3px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:30px}
+.about-point{display:flex;gap:11px;align-items:center;color:#dce3f7;font-size:13px}
+.check{
+  width:26px;height:26px;border-radius:9px;background:rgba(92,125,255,.15);
+  color:#92aaff;display:grid;place-items:center;flex-shrink:0
+}
+/* COURSES */
+.courses-section{background:linear-gradient(180deg,transparent,rgba(28,39,77,.2),transparent)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.course-card{
+  position:relative;padding:27px;border:1px solid var(--border);
+  border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  transition:.35s;overflow:hidden
+}
+.course-card:before{
+  content:"";position:absolute;width:170px;height:170px;right:-90px;top:-90px;
+  background:var(--glow,rgba(83,120,255,.25));filter:blur(50px);opacity:.7
+}
+.course-card:hover{transform:translateY(-8px);border-color:rgba(120,145,255,.4);background:#131b35}
+.course-icon{
+  width:55px;height:55px;border-radius:16px;display:grid;place-items:center;
+  font-size:25px;background:var(--icon-bg);margin-bottom:24px
+}
+.course-card h3{font-family:'Space Grotesk';font-size:20px;margin-bottom:10px}
+.course-card p{color:var(--muted);font-size:13px;line-height:1.75;min-height:48px}
+.course-link{
+  display:inline-flex;align-items:center;gap:9px;margin-top:23px;
+  color:#a9baff;font-weight:700;font-size:12px;background:none;border:0
+}
+.course-link:hover{color:white;gap:14px}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.why-card{
+  padding:26px;border:1px solid var(--border);border-radius:20px;
+  background:rgba(255,255,255,.025);transition:.3s
+}
+.why-card:hover{background:rgba(94,119,255,.07);transform:translateY(-5px)}
+.why-icon{font-size:27px;margin-bottom:18px}
+.why-card h3{font-size:16px;margin-bottom:9px}
+.why-card p{color:var(--muted);font-size:13px;line-height:1.7}
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:17px}
+.project-card{
+  min-height:270px;border:1px solid var(--border);border-radius:22px;
+  overflow:hidden;position:relative;background:#121a32
+}
+.project-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:.5s}
+.project-card:hover img{transform:scale(1.07)}
+.project-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,20,.95),transparent 75%)}
+.project-info{position:absolute;z-index:2;left:22px;bottom:22px}
+.project-info span{font-size:10px;color:#aebdff;text-transform:uppercase;letter-spacing:1px}
+.project-info h3{font-family:'Space Grotesk';font-size:19px;margin-top:7px}
+.project-card.large{grid-row:span 2;min-height:560px}
+.project-card.large .project-info h3{font-size:25px}
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:13px}
+.gallery-item{overflow:hidden;border-radius:17px;position:relative;cursor:zoom-in;border:1px solid var(--border)}
+.gallery-item:nth-child(1),.gallery-item:nth-child(4){grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-item:after{content:"↗";position:absolute;right:13px;bottom:12px;width:32px;height:32px;border-radius:50%;background:rgba(8,11,24,.7);display:grid;place-items:center;opacity:0;transition:.3s}
+.gallery-item:hover:after{opacity:1}
+/* EVENTS */
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.event-card{border:1px solid var(--border);border-radius:20px;padding:24px;background:rgba(255,255,255,.025)}
+.event-icon{font-size:30px;margin-bottom:18px}
+.event-card h3{font-size:16px;margin-bottom:9px}
+.event-card p{font-size:13px;color:var(--muted);line-height:1.7}
+/* CTA */
+.cta-panel{
+  position:relative;overflow:hidden;padding:65px;border-radius:30px;
+  border:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(115deg,rgba(68,104,255,.25),rgba(146,75,255,.18),rgba(45,185,255,.12));
+  text-align:center
+}
+.cta-panel:before,.cta-panel:after{
+  content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+  background:rgba(103,123,255,.2);filter:blur(80px)
+}
+.cta-panel:before{top:-170px;left:-90px}
+.cta-panel:after{bottom:-190px;right:-80px}
+.cta-panel h2{font-family:'Space Grotesk';font-size:clamp(30px,4vw,48px);position:relative;z-index:1}
+.cta-panel p{color:#c0c9e2;margin:15px auto 25px;max-width:570px;line-height:1.7;position:relative;z-index:1}
+.cta-panel .btn{position:relative;z-index:1}
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.contact-info{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.025)}
+.contact-item .ci{width:42px;height:42px;border-radius:12px;background:rgba(88,119,255,.14);display:grid;place-items:center;font-size:19px}
+.contact-item small{display:block;color:#8995b3;font-size:11px;margin-bottom:4px}
+.contact-item strong{font-size:13px}
+.contact-form{
+  padding:30px;border-radius:23px;border:1px solid var(--border);
+  background:rgba(255,255,255,.035)
+}
+.contact-form h3{font-family:'Space Grotesk';font-size:23px;margin-bottom:8px}
+.contact-form>p{color:var(--muted);font-size:13px;margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;color:#bdc7e0;margin-bottom:8px;font-weight:600}
+.field input,.field select,.field textarea{
+  width:100%;background:#0b1123;border:1px solid var(--border);
+  border-radius:11px;padding:14px;color:white;outline:none;transition:.25s
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#728cff;box-shadow:0 0 0 3px rgba(88,119,255,.1)}
+.field input::placeholder,.field textarea::placeholder{color:#65708b}
+.field select option{background:#10182e}
+.field textarea{min-height:110px;resize:vertical}
+.contact-form .btn{width:100%}
+.form-message{font-size:12px;margin-top:13px;color:#9ee9c8;display:none;line-height:1.6}
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:45px 0 25px;background:rgba(4,7,17,.4)}
+.footer-main{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:35px}
+.footer-about{max-width:330px}
+.footer-about p{font-size:13px;color:var(--muted);line-height:1.7;margin-top:17px}
+.footer-links h4{font-size:13px;margin-bottom:17px}
+.footer-links a{display:block;color:#9ba7c3;font-size:12px;margin:12px 0;transition:.2s}
+.footer-links a:hover{color:white}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#7f8ba8;font-size:11px}
+/* MODALS */
+.modal{
+  position:fixed;inset:0;z-index:2000;background:rgba(2,4,13,.82);
+  backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px
+}
+.modal.open{display:flex}
+.modal-box{
+  position:relative;width:min(520px,100%);background:#11182d;
+  border:1px solid var(--border);border-radius:23px;padding:30px;
+  box-shadow:0 30px 100px rgba(0,0,0,.5)
+}
+.modal-close{
+  position:absolute;right:17px;top:15px;width:35px;height:35px;
+  border:1px solid var(--border);border-radius:10px;background:transparent;color:white;font-size:19px
+}
+.modal-box h3{font-family:'Space Grotesk';font-size:24px;margin:12px 0}
+.modal-box p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px}
+.lightbox img{max-width:min(900px,90vw);max-height:85vh;border-radius:15px}
+.lightbox .modal-close{position:fixed;right:25px;top:25px}
+#toast{
+  position:fixed;z-index:3000;bottom:25px;left:50%;transform:translate(-50%,20px);
+  padding:13px 20px;border:1px solid var(--border);border-radius:12px;
+  background:#17213d;color:white;font-size:13px;opacity:0;pointer-events:none;transition:.3s
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* RESPONSIVE */
+@media(max-width:950px){
+  .nav-links{gap:14px}.nav-links a{font-size:11px}
+  .hero-grid{grid-template-columns:1fr  .85fr}.hero h1{font-size:62px}
+  .course-grid{grid-template-columns:repeat(2,1fr)}
+  .project-grid{grid-template-columns:1fr 1fr}
+  .project-card.large{grid-row:span 2}
+}
+@media(max-width:760px){
+  .container{width:min(100% - 32px,600px)}
+  .section{padding:78px 0}
+  .nav{height:70px}
+  .menu-btn{display:block}
+  .nav-cta{display:none}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:16px;right:16px;
+    background:#10172c;border:1px solid var(--border);border-radius:17px;
+    padding:20px;flex-direction:column;align-items:stretch;gap:0
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 5px;font-size:14px;border-bottom:1px solid var(--border)}
+  .nav-links a:last-child{border:0}
+  .hero{padding-top:125px;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero h1{font-size:clamp(48px,12vw,70px);letter-spacing:-3px}
+  .hero-art{height:370px}
+  .hero-image{height:300px;width:80%}
+  .orbit{width:310px;height:310px}
+  .float-card.one{right:0;top:20px}.float-card.two{left:0;bottom:20px}
+  .hero-stats{grid-template-columns:1fr 1fr;margin-top:30px}
+  .stat{padding:17px;border-bottom:1px solid var(--border)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(3){border-bottom:0}
+  .stat:nth-child(4){border-bottom:0;border-right:0}
+  .about-grid{grid-template-columns:1fr;gap:35px}
+  .about-visual{height:390px}
+  .about-main{height:320px}
+  .about-small{height:160px}
+  .course-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .project-grid{grid-template-columns:1fr 1fr}
+  .project-card.large{min-height:350px}
+  .project-card{min-height:230px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .events-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:30px}
+  .cta-panel{padding:45px 22px}
+}
+@media(max-width:480px){
+  .section-title{letter-spacing:-1.5px}
+  .hero-actions .btn{width:100%}
+  .hero-art{height:320px}
+  .hero-image{height:260px}
+  .float-card{padding:11px}
+  .course-grid,.why-grid,.events-grid{grid-template-columns:1fr}
+  .course-card{padding:23px}
+  .project-grid{grid-template-columns:1fr}
+  .project-card.large{grid-row:auto;min-height:270px}
+  .project-card{min-height:240px}
+  .about-points{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .contact-form{padding:22px}
+  .footer-main{flex-direction:column}
+  .footer-bottom{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="META IT SCHOOL bosh sahifa">
+      <div class="logo-symbol">M</div>
+      <div class="logo-name">META IT SCHOOL<small>LEARN · CREATE · INNOVATE</small></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#courses">Kurslar</a>
+      <a href="#advantages">Afzalliklar</a>
+      <a href="#projects">Loyihalar</a>
+      <a href="#gallery">Galereya</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Kursga yozilish ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-label"><span class="live-dot"></span> ANDIJONDA ZAMONAVIY IT TA'LIM</div>
+        <h1>KELAJAKNI <span class="gradient-text">BUGUN YARAT!</span></h1>
+        <p>Farzandingizning texnologiyaga bo'lgan qiziqishini haqiqiy bilim va kelajak kasbiga aylantiring. Yangi g'oyalar, zamonaviy bilimlar va katta imkoniyatlar shu yerdan boshlanadi.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary">Kurslarni ko'rish <span>→</span></a>
+          <a href="#contact" class="btn btn-outline">Biz bilan bog'lanish ↗</a>
+        </div>
+        <div class="hero-note">
+          <div class="avatar-stack"><span>💻</span><span>🤖</span><span>🚀</span></div>
+          <span>O'rgan. Yarat. Kelajakni o'zgartir.</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit"></div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Kompyuterda ishlayotgan dasturchi">
+        </div>
+        <div class="float-card one">
+          <div class="float-icon">🚀</div>
+          <strong>Kelajak shu yerdan</strong>
+          <small>Yangi imkoniyatlar sari</small>
+        </div>
+        <div class="float-card two">
+          <div class="float-icon">🤖</div>
+          <strong>IT + Robototexnika</strong>
+          <small>G'oyadan real loyihagacha</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><strong class="gradient-text">7–19</strong><span>Yosh toifasi</span></div>
+      <div class="stat"><strong>IT</strong><span>Zamonaviy ta'lim</span></div>
+      <div class="stat"><strong>🤖</strong><span>Robototexnika</span></div>
+      <div class="stat"><strong>✦</strong><span>Amaliy loyihalar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="about-main">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85" alt="Birgalikda ishlayotgan jamoa" loading="lazy">
+      </div>
+      <div class="about-small">
+        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=85" alt="Texnologiya va amaliy mashg'ulot" loading="lazy">
+      </div>
+      <div class="about-badge">META IT SCHOOL<small>Kelajak sari bir qadam</small></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">BIZ HAQIMIZDA</div>
+      <h2 class="section-title">Biz bilan <span class="gradient-text">kelajak sari!</span></h2>
+      <p class="section-desc">META IT SCHOOL — Andijon shahridagi bolalar va o'smirlarning texnologiyaga qiziqishini rivojlantirishga yo'naltirilgan IT ta'lim markazi. Biz dasturlash, robototexnika va zamonaviy texnologiyalar olamini o'rganishga ilhom beramiz.</p>
+      <div class="about-points">
+        <div class="about-point"><span class="check">✓</span> Amaliy mashg'ulotlar</div>
+        <div class="about-point"><span class="check">✓</span> Zamonaviy texnologiyalar</div>
+        <div class="about-point"><span class="check">✓</span> Mentorlar bilan ishlash</div>
+        <div class="about-point"><span class="check">✓</span> O'quvchilar loyihalari</div>
+        <div class="about-point"><span class="check">✓</span> Jamoaviy faoliyat</div>
+        <div class="about-point"><span class="check">✓</span> Kreativ muhit</div>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="margin-top:30px">Biz bilan tanishing ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section courses-section" id="courses">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">BIZNING YO'NALISHLAR</div>
+      <h2 class="section-title">Qiziqishingizni <span class="gradient-text">kasbga aylantiring.</span></h2>
+      <p class="section-desc">Texnologiya olamidagi imkoniyatlarni o'rganing. O'zingizga mos yo'nalishni tanlang va yangi ko'nikmalar sari ilk qadamni qo'ying.</p>
+    </div>
+    <div class="course-grid">
+      <article class="course-card reveal" style="--icon-bg:rgba(255,128,80,.13);--glow:rgba(255,128,80,.3)">
+        <div class="course-icon">🌐</div><h3>Web dasturlash</h3>
+        <p>HTML, CSS va JavaScript yordamida veb-sahifalar yaratish asoslari.</p>
+        <button class="course-link" data-course="Web dasturlash">Batafsil ma'lumot <span>→</span></button>
+      </article>
+      <article class="course-card reveal" style="--icon-bg:rgba(84,123,255,.15);--glow:rgba(84,123,255,.3)">
+        <div class="course-icon">💻</div><h3>Frontend dasturlash</h3>
+        <p>Zamonaviy, interaktiv va chiroyli veb-saytlar yaratish.</p>
+        <button class="course-link" data-course="Frontend dasturlash">Batafsil ma'lumot <span>→</span></button>
+      </article>
+      <article class="course-card reveal" style="--icon-bg:rgba(165,99,255,.15);--glow:rgba(165,99,255,.3)">
+        <div class="course-icon">⚙️</div><h3>Backend dasturlash</h3>
+        <p>Serverlar, ma'lumotlar bazasi va dastur mantig'i bilan tanishish.</p>
+        <button class="course-link" data-course="Backend dasturlash">Batafsil ma'lumot <span>→</span></button>
+      </article>
+      <article class="course-card reveal" style="--icon-bg:rgba(255,211,80,.13);--glow:rgba(255,211,80,.25)">
+        <div class="course-icon">🐍</div><h3>Python dasturlash</h3>
+        <p>Dasturlash asoslari, algoritmik fikrlash va amaliy mashqlar.</p>
+        <button class="course-link" data-course="Python dasturlash">Batafsil ma'lumot <span>→</span></button>
+      </article>
+      <article class="course-card reveal" style="--icon-bg:rgba(65,218,190,.13);--glow:rgba(65,218,190,.25)">
+        <div class="course-icon">🤖</div><h3>Robototexnika</h3>
+        <p>Robotlar, elektronika va texnologik qurilmalar olamini o'rganish.</p>
+        <button class="course-link" data-course="Robototexnika">Batafsil ma'lumot <span>→</span></button>
+      </article>
+      <article class="course-card reveal" style="--icon-bg:rgba(76,174,255,.13);--glow:rgba(76,174,255,.25)">
+        <div class="course-icon">🧠</div><h3>Sun'iy intellekt</h3>
+        <p>AI texnologiyalari, ularning imkoniyatlari va qo'llanilishi.</p>
+        <button class="course-link" data-course="Sun'iy intellekt">Batafsil ma'lumot <span>→</span></button>
+      </article>
+      <article class="course-card reveal" style="--icon-bg:rgba(255,111,177,.13);--glow:rgba(255,111,177,.25)">
+        <div class="course-icon">🎨</div><h3>Arxitektura va dizayn</h3>
+        <p>Kreativ fikrlash, vizual yechimlar va loyihalash ko'nikmalari.</p>
+        <button class="course-link" data-course="Arxitektura va dizayn">Batafsil ma'lumot <span>→</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">BIZNING AFZALLIKLAR</div>
+      <h2 class="section-title">Nega aynan <span class="gradient-text">META IT SCHOOL?</span></h2>
+      <p class="section-desc">Bilim olish jarayoni qiziqarli, amaliy va ilhomlantiruvchi bo'lishi kerak.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal"><div class="why-icon">🧩</div><h3>Amaliy bilimlar</h3><p>Nazariy tushunchalarni mashqlar va loyihalar orqali mustahkamlashga e'tibor.</p></article>
+      <article class="why-card reveal"><div class="why-icon">⚡</div><h3>Zamonaviy texnologiyalar</h3><p>Bugungi texnologik dunyo bilan tanishish va yangi vositalarni o'rganish.</p></article>
+      <article class="why-card reveal"><div class="why-icon">🚀</div><h3>Loyihalar asosida</h3><p>O'z g'oyalarini kichik loyihalarga aylantirish va natijalarni namoyish qilish.</p></article>
+      <article class="why-card reveal"><div class="why-icon">🎯</div><h3>Kreativ muhit</h3><p>Yangi fikrlar, savollar va mustaqil izlanishlarni qo'llab-quvvatlovchi muhit.</p></article>
+      <article class="why-card reveal"><div class="why-icon">🏆</div><h3>Jamoaviy musobaqalar</h3><p>Bilimni sinash, hamkorlik qilish va o'zaro tajriba almashish imkoniyatlari.</p></article>
+      <article class="why-card reveal"><div class="why-icon">🌱</div><h3>Yoshlar uchun ta'lim</h3><p>Bolalar va o'smirlarning texnologiyaga qiziqishini rivojlantirishga yo'naltirilgan.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">IJOD VA INNOVATSIYA</div>
+      <h2 class="section-title">Kelajak dasturchilari <span class="gradient-text">yaratgan loyihalar.</span></h2>
+      <p class="section-desc">Har bir katta natija kichik g'oyadan boshlanadi. O'quvchilar yaratishi mumkin bo'lgan loyiha yo'nalishlari bilan tanishing.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card large reveal">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85" alt="Dasturlash muhiti" loading="lazy">
+        <div class="project-info"><span>01 / WEB DEVELOPMENT</span><h3>Raqamli olamga ilk qadam</h3></div>
+      </article>
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85" alt="Robototexnika" loading="lazy">
+        <div class="project-info"><span>02 / ROBOTICS</span><h3>Robototexnika</h3></div>
+      </article>
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=85" alt="Sun'iy intellekt" loading="lazy">
+        <div class="project-info"><span>03 / ARTIFICIAL INTELLIGENCE</span><h3>Sun'iy intellekt</h3></div>
+      </article>
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=85" alt="Elektronika loyihasi" loading="lazy">
+        <div class="project-info"><span>04 / TECHNOLOGY</span><h3>Texnologik ishlanmalar</h3></div>
+      </article>
+      <article class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Kompyuter loyihasi" loading="lazy">
+        <div class="project-info"><span>05 / DIGITAL IDEAS</span><h3>Yangi raqamli g'oyalar</h3></div>
+      </article>
+    </div>
+    <p style="color:#7886a5;font-size:11px;margin-top:17px">* Tasvirlar mavzuni ifodalash uchun ishlatilgan. Ular META IT SCHOOL o'quvchilarining tasdiqlangan ishlari sifatida taqdim etilmaydi.</p>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">GALEREYA</div>
+      <h2 class="section-title">Texnologiya olamidan <span class="gradient-text">lavhalar.</span></h2>
+      <p class="section-desc">O'rganish, tajriba, hamkorlik va yangi g'oyalar muhitini aks ettiruvchi suratlar.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=85" alt="Birgalikda o'qish" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=85" alt="Texnologik mashg'ulot" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85" alt="Kompyuter bilan ishlash" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=700&q=85" alt="Robot" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=85" alt="Jamoaviy ish" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=85" alt="Texnologiya" loading="lazy"></div>
+    </div>
+    <p style="color:#7886a5;font-size:11px;margin-top:15px">* Galereyadagi suratlar illustrativ tasvirlardir, markazning rasmiy fotoreportaji emas.</p>
+  </div>
+</section>
+
+<section class="section" id="events">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAOLIYAT VA QIZIQARLI TADBIRLAR</div>
+      <h2 class="section-title">Bilimdan tashqari <span class="gradient-text">yana ko'proq!</span></h2>
+      <p class="section-desc">Jamoaviy mashg'ulotlar, mantiqiy fikrlash va qiziqarli bellashuvlar o'rganish jarayonini yanada mazmunli qiladi.</p>
+    </div>
+    <div class="events-grid">
+      <article class="event-card reveal"><div class="event-icon">🎮</div><h3>Kibersport</h3><p>Strategiya, tezkor fikrlash va jamoaviy hamkorlikni rivojlantiruvchi o'yinlar.</p></article>
+      <article class="event-card reveal"><div class="event-icon">🧠</div><h3>Kahoot va viktorinalar</h3><p>Bilimlarni qiziqarli savollar va interaktiv bellashuvlar orqali sinash.</p></article>
+      <article class="event-card reveal"><div class="event-icon">♟️</div><h3>Shaxmat va shashka</h3><p>Mantiqiy fikrlash, rejalashtirish va diqqatni rivojlantirish.</p></article>
+      <article class="event-card reveal"><div class="event-icon">🤖</div><h3>AI va texnologiyalar</h3><p>Yangi texnologiyalar bilan tanishish va ijodiy g'oyalarni muhokama qilish.</p></article>
+      <article class="event-card reveal"><div class="event-icon">⚽</div><h3>Sport tadbirlari</h3><p>Faollik, do'stlik va sog'lom jamoaviy raqobat ruhini qo'llab-quvvatlash.</p></article>
+      <article class="event-card reveal"><div class="event-icon">💡</div><h3>Ijodiy bellashuvlar</h3><p>Yangi fikrlarni taqdim etish, muammolarga noodatiy yechim topish.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <h2>Kelajagingizni <span class="gradient-text">bugun boshlang!</span></h2>
+      <p>O'zingiz yoki farzandingiz uchun mos IT yo'nalishi haqida ma'lumot oling. META IT SCHOOL bilan bog'laning.</p>
+      <a href="#contact" class="btn btn-primary">Hoziroq bog'lanish ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">BIZ BILAN BOG'LANING</div>
+      <h2 class="section-title">Savollaringiz <span class="gradient-text">bormi?</span></h2>
+      <p class="section-desc">Kurslar, ta'lim yo'nalishlari yoki ro'yxatdan o'tish haqida ma'lumot olish uchun bizga murojaat qiling.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3 style="font-family:'Space Grotesk';font-size:23px">META IT SCHOOL</h3>
+        <p style="color:var(--muted);font-size:13px;line-height:1.8;margin-top:12px">Andijon shahrida zamonaviy IT ta'lim va texnologik bilimlar sari birgalikda qadam tashlaymiz.</p>
+        <div class="contact-info">
+          <a class="contact-item" href="tel:+998941544488">
+            <span class="ci">📞</span><span><small>Telefon</small><strong>+998 94 154 44 88</strong></span>
+          </a>
+          <a class="contact-item" href="https://t.me/metaitschool" target="_blank" rel="noopener">
+            <span class="ci">✈️</span><span><small>Telegram</small><strong>@metaitschool</strong></span>
+          </a>
+          <a class="contact-item" href="https://instagram.com/metaitschool" target="_blank" rel="noopener">
+            <span class="ci">📸</span><span><small>Instagram</small><strong>@metaitschool</strong></span>
+          </a>
+          <a class="contact-item" href="https://www.google.com/maps/search/?api=1&query=META+IT+SCHOOL+Andijan" target="_blank" rel="noopener">
+            <span class="ci">📍</span><span><small>Manzil</small><strong>Andijon, O'zbekiston · Xaritada ko'rish ↗</strong></span>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <h3>Kursga qiziqyapsizmi?</h3>
+        <p>Ma'lumotlaringizni kiriting. Ariza Telegram orqali yuborishga tayyorlanadi.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Ismingiz</label>
+            <input id="name" name="name" type="text" placeholder="Ismingizni kiriting" required minlength="2">
+          </div>
+          <div class="field">
+            <label for="phone">Telefon raqamingiz</label>
+            <input id="phone" name="phone" type="tel" placeholder="+998 90 123 45 67" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="course">Qiziqayotgan kurs</label>
+          <select id="course" name="course" required>
+            <option value="">Kursni tanlang</option>
+            <option>Web dasturlash</option>
+            <option>Frontend dasturlash</option>
+            <option>Backend dasturlash</option>
+            <option>Python dasturlash</option>
+            <option>Robototexnika</option>
+            <option>Sun'iy intellekt</option>
+            <option>Arxitektura va dizayn</option>
+            <option>Boshqa yo'nalish</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Xabaringiz</label>
+          <textarea id="message" name="message" placeholder="Savolingiz yoki qo'shimcha ma'lumot..."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Telegram orqali yuborish <span>↗</span></button>
+        <div class="form-message" id="formMessage" role="status">Telegram oynasi ochilmoqda. Xabarni yuborishdan oldin tekshirib oling.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a href="#home" class="logo">
+          <div class="logo-symbol">M</div>
+          <div class="logo-name">META IT SCHOOL<small>LEARN · CREATE · INNOVATE</small></div>
+        </a>
+        <p>Yoshlarning texnologiyaga bo'lgan qiziqishini rivojlantirish, yangi bilimlar va ijodiy imkoniyatlar sari yo'l.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Sayt bo'limlari</h4>
+        <a href="#about">Biz haqimizda</a><a href="#courses">Kurslar</a><a href="#advantages">Afzalliklar</a><a href="#projects">Loyihalar</a>
+      </div>
+      <div class="footer-links">
+        <h4>Foydali havolalar</h4>
+        <a href="#gallery">Galereya</a><a href="#events">Tadbirlar</a><a href="#contact">Aloqa</a>
+      </div>
+      <div class="footer-links">
+        <h4>Bizni kuzating</h4>
+        <a href="https://t.me/metaitschool" target="_blank" rel="noopener">Telegram ↗</a>
+        <a href="https://instagram.com/metaitschool" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="tel:+998941544488">+998 94 154 44 88</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 META IT SCHOOL. Barcha huquqlar himoyalangan.</span>
+      <span>Andijon, O'zbekiston</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Yopish">×</button>
+    <div class="eyebrow">KURS HAQIDA</div>
+    <h3 id="modalTitle">Kurs nomi</h3>
+    <p id="modalText">Kurs haqida ma'lumot.</p>
+    <a href="#contact" class="btn btn-primary" id="modalApply">Ushbu kurs haqida so'rash ↗</a>
+  </div>
+</div>
+
+<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Katta rasm">
+  <button class="modal-close" id="lightboxClose" aria-label="Yopish">×</button>
+  <img src="" alt="Galereya rasmi" id="lightboxImage">
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+
+  // Header scroll effekti
+  const header = $("#header");
+  const updateHeader = () => header.classList.toggle("scrolled", window.scrollY > 30);
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+
+  // Mobil menyu
+  const menuBtn = $("#menuBtn");
+  const navLinks = $("#navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(opened));
+    menuBtn.textContent = opened ? "×" : "☰";
+  });
+
+  $$("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    });
+  });
+
+  // Scroll reveal
+  const revealItems = $$(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add("visible"));
+  }
+
+  // Toast
+  let toastTimer;
+  function toast(message) {
+    const element = $("#toast");
+    element.textContent = message;
+    element.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => element.classList.remove("show"), 2800);
+  }
+
+  // Kurs modali
+  const courseDescriptions = {
+    "Web dasturlash": "HTML, CSS va JavaScript asoslari orqali internet sahifalari qanday yaratilishini o'rganish yo'nalishi.",
+    "Frontend dasturlash": "Veb-saytlarning foydalanuvchi ko'radigan qismi, dizayn va interaktiv imkoniyatlarini yaratish yo'nalishi.",
+    "Backend dasturlash": "Server, ma'lumotlar bazasi va veb-ilovalarning ichki ishlash mantig'i bilan tanishish yo'nalishi.",
+    "Python dasturlash": "Python dasturlash tili, algoritmik fikrlash va dasturlash asoslarini o'rganish yo'nalishi.",
+    "Robototexnika": "Robotlar, elektronika va texnologik qurilmalar bilan amaliy tanishish yo'nalishi.",
+    "Sun'iy intellekt": "Sun'iy intellekt nima ekanini, uning imkoniyatlari va zamonaviy qo'llanilishini o'rganish yo'nalishi.",
+    "Arxitektura va dizayn": "Kreativ fikrlash, vizual dizayn va loyihalash ko'nikmalarini rivojlantirish yo'nalishi."
+  };
+
+  const courseModal = $("#courseModal");
+  const closeCourseModal = () => courseModal.classList.remove("open");
+
+  $$(".course-link").forEach(button => {
+    button.addEventListener("click", () => {
+      const course = button.dataset.course;
+      $("#modalTitle").textContent = course;
+      $("#modalText").textContent = courseDescriptions[course] || "Ushbu yo'nalish haqida batafsil ma'lumot olish uchun markaz bilan bog'laning.";
+      courseModal.classList.add("open");
+    });
+  });
+
+  $("#modalClose").addEventListener("click", closeCourseModal);
+  $("#modalApply").addEventListener("click", () => {
+    const selected = $("#modalTitle").textContent;
+    $("#course").value = selected;
+    closeCourseModal();
+  });
+
+  courseModal.addEventListener("click", event => {
+    if (event.target === courseModal) closeCourseModal();
+  });
+
+  // Galereya lightbox
+  const lightbox = $("#lightbox");
+  const lightboxImage = $("#lightboxImage");
+
+  $$(".gallery-item img").forEach(img => {
+    img.parentElement.addEventListener("click", () => {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+      lightbox.classList.add("open");
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightboxImage.src = "";
+  }
+  $("#lightboxClose").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  // Escape tugmasi bilan oynalarni yopish
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeCourseModal();
+      closeLightbox();
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }
+  });
+
+  // Kurs tanlash va aloqa formasini Telegramga tayyorlash
+  const form = $("#contactForm");
+  const phoneInput = $("#phone");
+
+  phoneInput.addEventListener("input", () => {
+    phoneInput.setCustomValidity("");
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const name = $("#name").value.trim();
+    const phone = phoneInput.value.trim();
+    const course = $("#course").value;
+    const message = $("#message").value.trim();
+
+    if (name.length < 2) {
+      toast("Iltimos, ismingizni to'g'ri kiriting.");
+      $("#name").focus();
+      return;
+    }
+
+    if (!/^[+()\d\s-]{7,20}$/.test(phone)) {
+      toast("Telefon raqamini tekshirib qayta kiriting.");
+      phoneInput.focus();
+      return;
+    }
+
+    const text =
+      "Assalomu alaykum! META IT SCHOOL saytida ariza qoldirmoqchiman.%0A%0A" +
+      "Ism: " + encodeURIComponent(name) + "%0A" +
+      "Telefon: " + encodeURIComponent(phone) + "%0A" +
+      "Kurs: " + encodeURIComponent(course) + "%0A" +
+      "Xabar: " + encodeURIComponent(message || "Qo'shimcha xabar yo'q");
+
+    $("#formMessage").style.display = "block";
+    const telegramUrl = "https://t.me/metaitschool?text=" + text;
+    window.open(telegramUrl, "_blank", "noopener,noreferrer");
+    toast("Telegram ochildi. Xabarni tekshirib, yuborishingiz mumkin.");
+  });
+
+  // Sahifadagi buzilgan rasmlar uchun fallback
+  $$("img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+      const parent = img.parentElement;
+      if (parent) {
+        parent.style.background = "linear-gradient(135deg,#17264c,#29204d)";
+      }
+    }, { once: true });
+  });
+
+})();
+</script>
+</body>
+</html>
